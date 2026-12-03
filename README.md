@@ -17,6 +17,7 @@ bugs from the original notebooks found and fixed (see [Fixes](#what-i-fixed-whil
 | `frequency` | DFT (1-D/2-D), **radix-2 Cooley–Tukey FFT** (1-D/2-D/inverse), motion-blur PSF/OTF, **Wiener deconvolution** with K-selection, Butterworth low-pass, automatic **notch filter** |
 | `detection` | Otsu / adaptive thresholding, **Hough circle transform**, **Harris corners**, **Zhang–Suen thinning**, minutiae via crossing number |
 | `digits` | 60-D feature descriptor (radial FFT, topology/holes, Hu moments, projections, zoning, symmetry) + vectorised **k-NN** |
+| `cnn` | PyTorch **CNN** baseline (optional dependency) for the same MNIST benchmark |
 | `omr` | Bubble detection → grid clustering → answer/roll-number extraction → scoring |
 
 ## Results (all reproducible with the scripts below)
@@ -28,13 +29,20 @@ bugs from the original notebooks found and fixed (see [Fixes](#what-i-fixed-whil
 | k-NN on raw pixels (baseline) | 94.43 % |
 | k-NN on 60 hand-crafted features (original A3 approach) | 88.70 % |
 | Gradient boosting on the same 60 features | 94.02 % |
-| **SVM (RBF) on the same 60 features** | **94.86 %** |
+| SVM (RBF) on the same 60 features | 94.86 % |
+| **Small CNN (PyTorch, 422 k params, 6 epochs, CPU)** | **99.41 %** |
+
+The CNN (`visionlab.cnn`: two conv-BN-ReLU-pool blocks + 2 FC layers, AdamW + one-cycle LR, ±2 px shift augmentation)
+trains in ~6 minutes on a laptop CPU and makes 59 errors on the 10k test set. It was trained once with a fixed seed and the
+final-epoch model is reported (no checkpoint selection on the test set). Learned features beat the best hand-crafted
+pipeline by 4.5 points — the hand-crafted route is cheaper per image to explain, not more accurate.
 
 * Feature extraction runs at **2.2 ms / image**. A 60-number descriptor matches raw 784-pixel k-NN accuracy with an SVM, i.e. the engineered features carry the discriminative information in 13× fewer dimensions.
 * Ablation (drop one feature group, re-run k-NN): zoning (−2.7 pts) and radial-FFT (−1.9 pts) matter most; removing Hu moments *improves* k-NN slightly (+1.1), a reminder that unweighted distance metrics suffer from noisy dimensions — which the SVM handles better.
 
 ![models](docs/figures/digits_models.png)
 ![confusion](docs/figures/digits_confusion.png)
+![cnn](docs/figures/cnn_training.png)
 
 ### Speed: vectorised vs. the per-pixel loops in the original assignments
 
@@ -99,10 +107,12 @@ The from-scratch FFT matches `numpy.fft` to machine precision and beats the O(N�
 
 ```bash
 pip install -e ".[dev]"
-pytest -q                               # 32 tests: each algorithm is checked against NumPy/OpenCV/sklearn or a known answer
+pytest -q                               # 33 tests (CNN test skipped if PyTorch is absent): each algorithm is checked against NumPy/OpenCV/sklearn or a known answer
 python scripts/run_demos.py             # regenerates docs/figures/* and docs/results/demos.json
 python scripts/benchmark.py             # speed-ups + FFT scaling
-python scripts/train_digits.py          # downloads MNIST once (OpenML), trains + evaluates all models
+python scripts/train_digits.py          # downloads MNIST once (OpenML), trains + evaluates all classical models
+pip install torch                       # optional, for the CNN
+python scripts/train_cnn.py --epochs 6  # CNN baseline -> docs/results/cnn.json
 ```
 
 ```python
@@ -116,8 +126,8 @@ res = vl.omr.evaluate_sheet("data/omr/sheet.jpeg", "data/omr/answer_key.json")
 ## Repository layout
 
 ```
-src/visionlab/   filters.py  frequency.py  detection.py  digits.py  omr.py
-tests/           32 unit tests (reference-checked, property-based and known-answer)
+src/visionlab/   filters.py  frequency.py  detection.py  digits.py  omr.py  cnn.py
+tests/           33 unit tests (reference-checked, property-based and known-answer)
 scripts/         run_demos.py  benchmark.py  train_digits.py
 data/            sample images (from the course assignments)
 docs/            figures/ and results/*.json produced by the scripts

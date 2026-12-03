@@ -13,6 +13,7 @@ dependencies = ["numpy", "scipy", "opencv-contrib-python", "scikit-learn", "matp
 
 [project.optional-dependencies]
 dev = ["pytest"]
+dl = ["torch"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

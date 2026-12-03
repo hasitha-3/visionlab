@@ -190,6 +190,22 @@ def test_minutiae_on_y_shape():
     assert kinds.count("termination") == 3 and kinds.count("bifurcation") >= 1
 
 
+# ------------------------------ cnn ---------------------------------------- #
+def test_cnn_shapes_and_learns_toy_task():
+    torch = pytest.importorskip("torch")
+    from visionlab import cnn
+    model = cnn.DigitCNN()
+    assert model(cnn.to_tensor(np.zeros((4, 28, 28), np.uint8))).shape == (4, 10)
+    # toy task: class 0 = dark image, class 1 = image with a bright square
+    imgs = np.zeros((200, 28, 28), np.uint8)
+    labels = np.zeros(200, int)
+    imgs[100:, 8:20, 8:20] = 255
+    labels[100:] = 1
+    hist = cnn.fit(model, imgs, labels, epochs=3, augment=False)
+    assert hist[-1] < hist[0]
+    assert (cnn.predict(model, imgs) == labels).mean() > 0.95
+
+
 # ------------------------------ digits ------------------------------------- #
 def test_feature_vector_shape_and_finite():
     img = np.zeros((28, 28), np.uint8)
