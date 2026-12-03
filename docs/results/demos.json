@@ -1,0 +1,106 @@
+{
+  "salt_pepper_psnr_db": {
+    "0.1": {
+      "noisy": 15.22,
+      "median3": 29.19,
+      "median7": 25.21,
+      "adaptive7": 32.83
+    },
+    "0.3": {
+      "noisy": 10.41,
+      "median3": 22.75,
+      "median7": 24.95,
+      "adaptive7": 30.27
+    },
+    "0.5": {
+      "noisy": 8.21,
+      "median3": 15.0,
+      "median7": 24.3,
+      "adaptive7": 27.36
+    }
+  },
+  "wiener": {
+    "best_K": 0.01,
+    "psnr_degraded": 23.01,
+    "psnr_restored": 25.94,
+    "sweep": [
+      {
+        "K": 0.0001,
+        "rmse": 46.88,
+        "psnr": 14.71
+      },
+      {
+        "K": 0.0005,
+        "rmse": 30.73,
+        "psnr": 18.38
+      },
+      {
+        "K": 0.001,
+        "rmse": 24.53,
+        "psnr": 20.34
+      },
+      {
+        "K": 0.005,
+        "rmse": 14.22,
+        "psnr": 25.07
+      },
+      {
+        "K": 0.01,
+        "rmse": 12.87,
+        "psnr": 25.94
+      },
+      {
+        "K": 0.05,
+        "rmse": 15.37,
+        "psnr": 24.4
+      },
+      {
+        "K": 0.1,
+        "rmse": 18.99,
+        "psnr": 22.56
+      },
+      {
+        "K": 0.5,
+        "rmse": 44.72,
+        "psnr": 15.12
+      }
+    ]
+  },
+  "notch": {
+    "peak_found": [
+      [
+        60,
+        40
+      ]
+    ],
+    "psnr_noisy": 18.25,
+    "psnr_cleaned": 49.88
+  },
+  "hough_circles_image": {
+    "detected": 14
+  },
+  "coins": {
+    "ours": 5,
+    "opencv": 5
+  },
+  "harris": {
+    "ours": 149,
+    "opencv_cornerHarris": 149
+  },
+  "otsu": {
+    "ours": 153,
+    "opencv": 153
+  },
+  "fingerprint_minutiae": 53,
+  "skeleton_within_1px_of_opencv": 0.919,
+  "omr": {
+    "roll_number": "87000757",
+    "bubbles_found": 599,
+    "fill_threshold_otsu": 0.25,
+    "questions_read": 150,
+    "correct": 145,
+    "incorrect": 4,
+    "unattempted": 1,
+    "total_marks": 575.5
+  }
+}

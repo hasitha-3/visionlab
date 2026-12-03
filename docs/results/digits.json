@@ -1,0 +1,32 @@
+{
+  "n_train": 60000,
+  "n_test": 10000,
+  "models": {
+    "k-NN (k=7) on raw pixels": {
+      "accuracy": 94.43,
+      "seconds": 19.4
+    },
+    "k-NN (k=7) on 60 hand-crafted features": {
+      "accuracy": 88.7,
+      "seconds": 8.5
+    },
+    "SVM (RBF) on 60 hand-crafted features": {
+      "accuracy": 94.86,
+      "seconds": 135.9
+    },
+    "Gradient boosting on 60 hand-crafted features": {
+      "accuracy": 94.02,
+      "seconds": 35.4
+    }
+  },
+  "feature_extraction_ms_per_image": 2.19,
+  "ablation_knn": {
+    "fft_radial": 86.8,
+    "morphology": 88.71,
+    "hu_moments": 89.84,
+    "projection": 88.09,
+    "zoning": 85.98,
+    "regional": 87.9,
+    "symmetry": 88.45
+  }
+}

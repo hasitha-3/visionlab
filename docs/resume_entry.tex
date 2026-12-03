@@ -1,0 +1,8 @@
+% Drop this block at the top of \section{Projects} in your resume.
+\resumeProjectHeading
+  {\textbf{VisionLab: Computer Vision \& ML Toolkit} $|$ \emph{Python, NumPy, OpenCV, Scikit-Learn, Digital Image Processing}}{\href{https://github.com/hasitha-3/visionlab}{\underline{Link}}}
+  \resumeItemListStart
+    \resumeItem{Implemented core DIP algorithms from scratch in NumPy (adaptive-median and bilateral filters, radix-2 FFT, Wiener deconvolution, Hough circles, Harris corners, Zhang--Suen thinning); vectorised them for 19--382$\times$ speed-ups over per-pixel loops and validated each against OpenCV/NumPy with 32 unit tests and CI.}
+    \resumeItem{Built a 60-feature handcrafted descriptor (radial FFT, topology, Hu moments, zoning) for MNIST; an RBF-SVM on it reached 94.9\% test accuracy vs.\ 88.7\% for k-NN, with feature ablations; restored motion-blurred images (+2.9\,dB) and removed periodic noise (18.3$\to$49.9\,dB) via spectral notch detection.}
+  \resumeItemListEnd
+\vspace{-13pt}
